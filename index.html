@@ -74,6 +74,17 @@ dialog h3.rt{font-size:clamp(23px,5.6vw,30px);line-height:1.2;font-weight:800;ma
 .btn.wa{font-size:18px;padding:17px 18px}
 @media (max-width:480px){dialog{padding:20px}.cta{bottom:-20px;margin:0 -20px -20px;padding:14px 20px 14px}.btn.wa{font-size:16px}}
 </style>
+<!-- Píxel de Meta (Elevate | Landing). Solo en el sitio publicado; sin recolección automática de formularios. -->
+<script>
+window.track = function(){};
+if (location.hostname === 'ezequeielramirez.github.io') {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set','autoConfig',false,'1676619974147276');
+  fbq('init','1676619974147276');
+  fbq('track','PageView');
+  window.track = (name, custom) => fbq(custom ? 'trackCustom' : 'track', name);
+}
+</script>
 </head>
 <body>
 
@@ -260,9 +271,17 @@ box.addEventListener('submit', e => {
   lead = Object.fromEntries(new FormData(e.target)); show();
 });
 document.querySelectorAll('[data-quiz]').forEach(b => b.onclick = () => {
-  document.querySelector('video').pause(); step = 0; ans = []; lead = null; show(); dlg.showModal();
+  track('DiagnosticoIniciado', true); document.querySelector('video').pause(); step = 0; ans = []; lead = null; show(); dlg.showModal();
 });
 dlg.querySelector('.close').onclick = () => dlg.close();
+
+document.querySelector('video').addEventListener('play', () => track('VSLVisto', true), {once:true});
+let leadEnviado = false;
+document.addEventListener('click', e => {
+  if (leadEnviado || !e.target.closest('.btn.wa') || !lead) return;
+  leadEnviado = true;
+  category() === 'NO CALIFICADO' ? track('ContactoNoCalificado', true) : track('Lead');
+});
 </script>
 </body>
 </html>
